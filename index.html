@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="TripWise AI — Your Next Adventure, Planned by AI. Smart, personalized travel itineraries in seconds." />
+  <title>TripWise AI | Your Next Adventure, Planned by AI</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ================= NAVIGATION ================= -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#" class="logo">
+        <span class="logo-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
+          </svg>
+        </span>
+        TripWise <span class="logo-accent">AI</span>
+      </a>
+
+      <nav class="nav-links" id="primary-nav" aria-label="Primary Navigation">
+        <a href="#planner-section" class="js-scroll-trigger">Planner</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#features">Features</a>
+        <a href="#destinations">Inspiration</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#planner-section" class="btn btn-primary btn-sm js-scroll-trigger">Plan My Trip</a>
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          class="menu-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+        >
+          <span class="menu-line"></span>
+          <span class="menu-line"></span>
+          <span class="menu-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO SECTION ================= -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="badge">
+            <span class="badge-dot"></span>
+            Powered by Gemini AI
+          </div>
+          <h1>Your Next Adventure, <span class="text-gradient">Planned by AI.</span></h1>
+          <p class="hero-subtitle">
+            Skip hours of tabs and spreadsheets. Tell TripWise your destination, travel style, and budget—get a tailor-made, day-by-day itinerary crafted in seconds.
+          </p>
+          <div class="hero-cta-group">
+            <a href="#planner-section" class="btn btn-primary btn-lg js-scroll-trigger">
+              Plan My Trip
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="#features" class="btn btn-secondary btn-lg">Explore Features</a>
+          </div>
+
+          <div class="hero-trust">
+            <div class="trust-item">
+              <strong>100%</strong> Personalized
+            </div>
+            <span class="divider" aria-hidden="true">•</span>
+            <div class="trust-item">
+              <strong>150+</strong> Countries Covered
+            </div>
+            <span class="divider" aria-hidden="true">•</span>
+            <div class="trust-item">
+              <strong>Instant</strong> Day-by-Day Plans
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="image-frame">
+            <img
+              src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80"
+              alt="Scenic mountain valley at sunrise with pine forests and lake"
+              loading="eager"
+            />
+            <div class="floating-card">
+              <div class="floating-card-header">
+                <span class="tag">Sample Itinerary</span>
+                <span class="duration">5 Days</span>
+              </div>
+              <h3>Kyoto & Arashiyama</h3>
+              <p>Temples, bamboo groves, hidden matcha cafes & rail passes.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TRIP PLANNER FORM SECTION ================= -->
+    <section class="section planner-section" id="planner-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">AI Itinerary Generator</span>
+          <h2>Design Your Custom Journey</h2>
+          <p>Fill in your travel preferences below and let TripWise AI build your personalized schedule.</p>
+        </div>
+
+        <div class="planner-wrapper">
+          <form id="trip-planner-form" class="planner-card" novalidate>
+            <div class="form-grid">
+              <!-- 1. Destination -->
+              <div class="form-group">
+                <label for="destination">Destination <span class="required">*</span></label>
+                <input
+                  type="text"
+                  id="destination"
+                  name="destination"
+                  placeholder="e.g., Manali, Kerala, Kyoto, Bali"
+                  required
+                />
+                <span class="error-message" id="error-destination"></span>
+              </div>
+
+              <!-- 2. Number of Travel Days -->
+              <div class="form-group">
+                <label for="days">Number of Travel Days <span class="required">*</span></label>
+                <input
+                  type="number"
+                  id="days"
+                  name="days"
+                  min="1"
+                  max="30"
+                  placeholder="e.g., 5"
+                  required
+                />
+                <span class="error-message" id="error-days"></span>
+              </div>
+
+              <!-- 3. Budget in INR -->
+              <div class="form-group">
+                <label for="budget">Total Budget (INR ₹) <span class="required">*</span></label>
+                <div class="input-with-prefix">
+                  <span class="input-prefix">₹</span>
+                  <input
+                    type="number"
+                    id="budget"
+                    name="budget"
+                    min="1000"
+                    step="500"
+                    placeholder="e.g., 25000"
+                    required
+                  />
+                </div>
+                <span class="error-message" id="error-budget"></span>
+              </div>
+
+              <!-- 4. Travel Type -->
+              <div class="form-group">
+                <label for="travel-type">Travel Type <span class="required">*</span></label>
+                <select id="travel-type" name="travelType" required>
+                  <option value="" disabled selected>Select who's traveling</option>
+                  <option value="Solo">Solo</option>
+                  <option value="Friends">Friends</option>
+                  <option value="Family">Family</option>
+                  <option value="Couple">Couple</option>
+                </select>
+                <span class="error-message" id="error-travel-type"></span>
+              </div>
+            </div>
+
+            <!-- 5. Interests (Multiple Selection) -->
+            <div class="form-group full-width">
+              <label>Interests <span class="required">*</span> <span class="label-hint">(Select one or more)</span></label>
+              <div class="interests-grid" id="interests-container" role="group" aria-label="Travel Interests">
+                <label class="interest-pill">
+                  <input type="checkbox" name="interests" value="Adventure" />
+                  <span>Adventure</span>
+                </label>
+                <label class="interest-pill">
+                  <input type="checkbox" name="interests" value="Nature" />
+                  <span>Nature</span>
+                </label>
+                <label class="interest-pill">
+                  <input type="checkbox" name="interests" value="Food" />
+                  <span>Food</span>
+                </label>
+                <label class="interest-pill">
+                  <input type="checkbox" name="interests" value="History" />
+                  <span>History</span>
+                </label>
+                <label class="interest-pill">
+                  <input type="checkbox" name="interests" value="Shopping" />
+                  <span>Shopping</span>
+                </label>
+                <label class="interest-pill">
+                  <input type="checkbox" name="interests" value="Relaxation" />
+                  <span>Relaxation</span>
+                </label>
+              </div>
+              <span class="error-message" id="error-interests"></span>
+            </div>
+
+            <!-- 6. Additional Preferences (Optional) -->
+            <div class="form-group full-width">
+              <label for="preferences">Additional Preferences <span class="label-hint">(Optional)</span></label>
+              <textarea
+                id="preferences"
+                name="preferences"
+                rows="3"
+                placeholder="Vegetarian food only, prefer slow-paced mornings, traveling by train, kid-friendly stops..."
+              ></textarea>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="form-actions">
+              <button type="submit" id="submit-btn" class="btn btn-primary btn-lg btn-block">
+                <span class="btn-text">Generate AI Itinerary</span>
+                <svg class="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+                </svg>
+              </button>
+            </div>
+          </form>
+
+          <!-- Loading State -->
+          <div id="loading-state" class="status-card hidden" role="status" aria-live="polite">
+            <div class="spinner" aria-hidden="true"></div>
+            <h3>Crafting your personalized adventure...</h3>
+            <p id="loading-subtext">Analyzing routes, pacing, and local gems for your trip.</p>
+          </div>
+
+          <!-- Results / Error Container -->
+          <div id="itinerary-output" class="hidden" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HOW IT WORKS ================= -->
+    <section class="section how-it-works" id="how-it-works">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Simple Workflow</span>
+          <h2>From Idea to Itinerary in Three Steps</h2>
+          <p>Designed to eliminate planning fatigue while keeping you in complete control of your journey.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <div class="step-number">01</div>
+            <h3>Share Your Preferences</h3>
+            <p>Enter your destination, trip duration, budget range, and interests—from cultural landmarks to offbeat food trails.</p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-number">02</div>
+            <h3>AI Crafts Your Route</h3>
+            <p>Our intelligent engine organizes attractions geographically so you spend less time commuting and more time exploring.</p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-number">03</div>
+            <h3>Refine & Go</h3>
+            <p>Review your custom morning-to-evening schedule, adjust pacing to match your vibe, and hit the road with confidence.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FEATURES SECTION ================= -->
+    <section class="section features" id="features">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Why TripWise AI</span>
+          <h2>Built for Modern Explorers</h2>
+          <p>Thoughtful tools engineered for seamless, stress-free travel planning.</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            </div>
+            <h3>Smart Pacing</h3>
+            <p>Balanced schedules that group nearby sights together, preventing burnout and unrealistic transit times.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+              </svg>
+            </div>
+            <h3>Budget-Aware Suggestions</h3>
+            <p>Whether backpacking on a shoestring or booking boutique stays, recommendations adapt to your spending tier.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+            </div>
+            <h3>Hidden Local Gems</h3>
+            <p>Go beyond tourist traps with curated neighborhood cafes, scenic viewpoints, and authentic local experiences.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+            </div>
+            <h3>Day-by-Day Clarity</h3>
+            <p>Clean morning, afternoon, and evening breakdowns complete with practical travel tips and dining ideas.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DESTINATION SHOWCASE ================= -->
+    <section class="section destinations" id="destinations">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Curated Inspiration</span>
+          <h2>Where Will AI Take You Next?</h2>
+        </div>
+
+        <div class="destinations-grid">
+          <article class="destination-card">
+            <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=800&q=80" alt="Cinque Terre coastal village in Italy" loading="lazy" />
+            <div class="destination-overlay">
+              <span class="dest-tag">Coastal Escape</span>
+              <h3>Amalfi & Cinque Terre</h3>
+            </div>
+          </article>
+
+          <article class="destination-card">
+            <img src="https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=800&q=80" alt="Limestone karsts in Ha Long Bay Vietnam" loading="lazy" />
+            <div class="destination-overlay">
+              <span class="dest-tag">Culture & Nature</span>
+              <h3>Northern Vietnam</h3>
+            </div>
+          </article>
+
+          <article class="destination-card">
+            <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=800&q=80" alt="Alpine lake surrounded by snow-dusted peaks in Switzerland" loading="lazy" />
+            <div class="destination-overlay">
+              <span class="dest-tag">Alpine Adventure</span>
+              <h3>Swiss Alps</h3>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo footer-logo">
+          <span class="logo-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
+            </svg>
+          </span>
+          TripWise <span class="logo-accent">AI</span>
+        </a>
+        <p>Intelligent travel planning built for curious minds. Craft personalized adventures effortlessly.</p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="#planner-section" class="js-scroll-trigger">Trip Planner</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#destinations">Destinations</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#how-it-works">Travel Guides</a></li>
+          <li><a href="#features">Privacy & Safety</a></li>
+          <li><a href="#planner-section" class="js-scroll-trigger">Start Planning</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© 2026 TripWise AI. All rights reserved.</p>
+      <p class="built-with">Crafted with HTML, CSS, Vanilla JS & Gemini API</p>
+    </div>
+  </footer>
+
+  <!-- Toast Notification Live Region -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

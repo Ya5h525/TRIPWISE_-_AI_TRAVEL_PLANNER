@@ -1,0 +1,9 @@
+{
+  "name": "tripwise-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI-powered travel planner built with HTML, CSS, Vanilla JS, Vercel Serverless Functions, and Google Gemini API.",
+  "dependencies": {
+    "@google/genai": "^1.0.0"
+  }
+}
